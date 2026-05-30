@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:vm="clr-namespace:PasswordApp.ViewModels" 
+             xmlns:converters="clr-namespace:PasswordApp.Converters"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PasswordApp"
+             x:Class="PasswordApp.MainPage">
+
+    <ContentPage.Resources>
+        <converters:InverseBoolConverter x:Key="InverseBool" />
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:PasswordViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="15" VerticalOptions="Center">
+
+        <Entry Placeholder="Введите пароль"
+               Text="{Binding PasswordText}"
+               IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InverseBool}}" />
+
+        <HorizontalStackLayout Spacing="10">
+            <CheckBox IsChecked="{Binding IsPasswordVisible}" />
+
+            <Label Text="Показать пароль" 
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>
